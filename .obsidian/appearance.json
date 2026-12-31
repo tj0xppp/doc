@@ -1,0 +1,12 @@
+{
+  "accentColor": "",
+  "theme": "system",
+  "baseFontSize": 25,
+  "baseFontSizeAction": true,
+  "interfaceFontFamily": "Inter",
+  "cssTheme": "Blue Topaz",
+  "enabledCssSnippets": [
+    "extended-colorschemes",
+    "custom-rainbow-colors"
+  ]
+}

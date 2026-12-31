@@ -1,0 +1,213 @@
+{
+  "main": {
+    "id": "49a5a1d17925bfda",
+    "type": "split",
+    "children": [
+      {
+        "id": "f46dc7de68564a2b",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "b20228509400b8d0",
+            "type": "leaf",
+            "state": {
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "새 탭"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "1093f8789d1cec86",
+    "type": "split",
+    "children": [
+      {
+        "id": "2efa42c9e0799d1c",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "6f3d7ff3a0e68998",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "파일 탐색기"
+            }
+          },
+          {
+            "id": "b34441d1681a3aca",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "검색"
+            }
+          },
+          {
+            "id": "1a595a0824ce11cd",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "북마크"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 325.50418853759766
+  },
+  "right": {
+    "id": "0ca99f99dc96f5dd",
+    "type": "split",
+    "children": [
+      {
+        "id": "d46a2100bbab8d73",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "358b7e7be6bbfcdf",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "5. Processor/5.2. STM32/FPU의 CPU점유율 비교.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "FPU의 CPU점유율 비교 의 백링크"
+            }
+          },
+          {
+            "id": "2a314c518c538e42",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "5. Processor/5.2. STM32/FPU의 CPU점유율 비교.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "FPU의 CPU점유율 비교 의 나가는 링크"
+            }
+          },
+          {
+            "id": "0c85d0f313645e50",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "태그"
+            }
+          },
+          {
+            "id": "1434b875ea43eb2c",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "5. Processor/5.2. STM32/FPU의 CPU점유율 비교.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "FPU의 CPU점유율 비교 의 개요"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:빠른 전환기 열기": false,
+      "graph:그래프 뷰 열기": false,
+      "canvas:새 캔버스 만들기": false,
+      "daily-notes:오늘의 일일 노트 열기": false,
+      "templates:템플릿 삽입": false,
+      "command-palette:명령어 팔레트 열기": false,
+      "markdown-importer:마크다운 형식 불러오기 열기": false,
+      "random-note:무작위 노트 열기": false,
+      "bases:새 베이스 생성하기": false,
+      "obsidian-git:Open Git source control": false
+    }
+  },
+  "active": "b20228509400b8d0",
+  "lastOpenFiles": [
+    "5. Processor/5.2. STM32/00.STM32MP157F-DK2/guide(with claude)/1. install the SDK.md",
+    "5. Processor/5.2. STM32/00.STM32MP157F-DK2/guide(with claude)/2. Create a simple hello-world application.md",
+    "5. Processor/5.2. STM32/00.STM32MP157F-DK2/guide(with claude)/3. Modify, rebuild and reload the Linux kernel.md",
+    "5. Processor/5.2. STM32/00.STM32MP157F-DK2/STM32MP157F-DK manual.pdf",
+    "5. Processor/5.2. STM32/00.STM32MP157F-DK2/guide(with claude)",
+    "5. Processor/5.2. STM32/00.STM32MP157F-DK2/SOURCE 다운로드 선택 이미지.png",
+    "5. Processor/5.2. STM32/00.STM32MP157F-DK2/배포판 만들기.md",
+    "5. Processor/5.2. STM32/00.STM32MP157F-DK2/05. OpenEmbedded 빌드 환경 초기화 및 build.md",
+    "5. Processor/5.2. STM32/00.STM32MP157F-DK2/04.OpenSTLinux Distribution 설치.md",
+    "5. Processor/5.2. STM32/00.STM32MP157F-DK2/03. 커널 수정,  rebuild, reload.md",
+    "5. Processor/5.2. STM32/00.STM32MP157F-DK2/02. Hello word application 만들고 보드에서 동작 시키기.md",
+    "5. Processor/5.2. STM32/00.STM32MP157F-DK2/01. Cortex-A7 SDK 설치 및 개발하기.md",
+    "5. Processor/5.2. STM32/00.STM32MP157F-DK2/00.CubeProgrammer 설치하고 배포 펌웨어 설치하기/VMware에서 STlink인식안되는 경우.md",
+    "5. Processor/5.2. STM32/00.STM32MP157F-DK2/00.CubeProgrammer 설치하고 배포 펌웨어 설치하기/3. USB-C를 통해 보드에 접속하기.md",
+    "5. Processor/5.2. STM32/00.STM32MP157F-DK2/00.CubeProgrammer 설치하고 배포 펌웨어 설치하기/2. Linux에서 펌웨어 파일 write.md",
+    "5. Processor/5.2. STM32/00.STM32MP157F-DK2/00.CubeProgrammer 설치하고 배포 펌웨어 설치하기/1. Linux에서 STM32CubeProgrammer 설치하기.md",
+    "5. Processor/5.2. STM32/00.STM32MP215F-DK2/sdk_install_guide.md",
+    "5. Processor/5.2. STM32/00.STM32MP215F-DK2/kerner_rebuild_guide.md",
+    "5. Processor/5.2. STM32/00.STM32MP215F-DK2/helloworld_guide.md.md",
+    "5. Processor/5.2. STM32/00.STM32MP215F-DK2/무제",
+    "5. Processor/5.2. STM32/무제.md",
+    "5. Processor/5.2. STM32/00.STM32MP215F-DK2",
+    "11.업무/2026.03.02 code review(MPU, Option byte, Flash).md",
+    "{C329432B-A24F-47EA-AC49-6AE0672AF27C}.png",
+    "{E992500F-77DB-419E-A024-B494450B7E20}.png",
+    "{8C53B96B-84BB-41F6-99BF-0BA6B21C49E3}.png",
+    "{08CF815B-9FFE-41CF-A52E-31B08F4182A0}.png",
+    "{9C62D3CE-46AE-40F1-8DCF-845308116BF3}.png",
+    "11.업무/2026.02.24 STM32 Components Code review.md",
+    "11.업무/~$2026.02.24 STM32 Components Code review.pptx",
+    "11.업무/2026.02.24 STM32 Components Code review.pptx",
+    "11.업무/2026.02.24 STM32 Components Code review.html",
+    "11.업무/~$26.02.24 STM32 Components Code review.docx",
+    "11.업무/2026.02.24 STM32 Components Code review.docx",
+    "{6BB00FA1-E16D-4F03-9127-4E36D63A3E18}.png",
+    "{8810D1A8-7525-4EEC-A03B-93C2E0AA9E2C}.png",
+    "Pasted image 20260224102309.png",
+    "5. Processor/5.2. STM32/FPU의 CPU점유율 비교.md",
+    "{E7D47580-BE92-460B-AB0F-56B4DD5A91B0}.png"
+  ]
+}

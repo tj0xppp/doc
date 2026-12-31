@@ -1,0 +1,1 @@
+임베디드 시스템에서 사용하기 위한 C 표준 라이브러리, 일반적으로 GNU Arm Embedded Toolchain(stm32cubeIDE 와 같은)을 설치하면 GCC와 함께 포함되어 설치된다. 

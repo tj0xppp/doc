@@ -1,0 +1,166 @@
+##### for_each()
+###### for_each란?
+`algorithm` 헤더에 정의된 STL함수로 주어진 범위 내의 모든 요소를 순회하면 요소 값을 함수에 전달하는 기능을 수행한다. 
+```cpp
+std::for_each(시작 iterator, 끝 iterator, 함수 또는 람다 표현식)
+```
+
+###### vector의 요소를 출력하는 예제 
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+void print(int value)
+{
+	std::cout << value << ", ";
+}
+
+int main()
+{
+	std::vector<int> numbers = {1, 2, 3, 4, 5};
+
+	std::for_each(numbers.begin(), numbers.end(), print);
+
+	return 0;
+}
+```
+실행 결과는 다음과 같다.
+```cpp
+1, 2, 3, 4, 5
+```
+
+[[vector]]로 선언된 `numbers`의 시작(`begin()`)과 끝(`end()`)의 [[iterator]]를 `for_each` 함수의 매개변수에 전달 인자로 전달하고, numbers의 요소를 전달하면서 실행할 함수를 마지막 매개변수 위치에 넣어준다. 
+
+###### for_each()의 전달 인자가 되는 함수에 매개변수가 존재하지 않는 경우?
+[[#vector의 요소를 출력하는 예제]]에서 `void print(int value)` 함수에 매개변수 `int valeu`가 없다면 컴파일러는 다음과 같은 에러를 발생 시킨다.
+```cpp
+void print()
+{
+	std::cout << "print()";
+}
+
+int main()
+{
+	std::vector<int> numbers = {1, 2, 3, 4, 5};
+
+	std::for_each(numbers.begin(), numbers.end(), print);
+
+	return 0;
+}
+```
+위와 같이 코드를 작성할 경우 `void print()` 함수는 매개변수가 없기 때문에 전달받은 `vector`요소를 처리할 수 없어 에러가 발생하게 된다.
+
+![for_each컴파일 에러](data:image/jpeg;base64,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tyMnitp0SRGSRVZGGCrDIIqOS1tpZY5ZLeJ5I/uOyAlfoe1AGRbqyai7GRLaZ4LdpWKj5m3HIPuelWNamukfTobW5a3NxdeU7qisduxzxuBGeB/9fpVsWMf2uW5kZpWkCgK4Uqu0kjHHqc85qd4o5GRpI1YxtuQsudpxjI9Dgn86AObt7/WJ9Tfyo7qSGG68h1/ceVsHBZuRJv8A4uAB0470WmoXsjaNdNqJYahK2+18tNqARu21Tjd8pAByTyO3St1tNsXvVvHsrdrpek5iUuP+BYzUEmjWhv4LyCCCCZJzNI6RANL8jLgkc/xZ79KOlgfUyRrF0dM02T7SvnzafLPJwuSyoDnGOMEmmf2pqKxX159pZls7GKdYAiBXdkYkscZxkZ4I/Kt+PS9PieR47C1RpM72WFQWz1zxzmp0t4IixjhjQsoUlVAyB0H0FD1v/XcDmVvtYgtyJjcpDM8Mcd1dCAshdsMQIyVxjGMjqec9Kv6OrprOrRPdtdNGYlMjKob7pODtAGeewHar8Ok6bbwzQw6faRRTDEqJCoVx/tADn8altrK1sk2WttDAv92KMKP0+ppgcvEL22neKDUp1+1as0TsY4yQvlsSR8vXgdc9Bx1zaN9eiO5vRqDf6Ndi2FpsTDjcq/Mdu7e2cjBA5HGOvQfZrfcG8iLcH8wHYOHxjd9ccZpjWFm16t61pAbpRhZzGN4HThutJaW/rsD1/r1OdkvNUadpE1JkRtTNmI/JQhYyDyOM7h2JOPUGtfRriea1uY7iUzPb3EkIkKgFwDwSAAM4PYDpV37Lb/8APCL/AFnm/cH3/wC99fenpFHFu8uNE3sWbauMk9SfelbS39dP+CD3/rz/AOAcdpt3f6VoWm3C3DXET2EjC2ZFCqUTcu0gbuxByTnPGKla/wBcj09pi9wiSCDZcXC27YZpFUhRGTlSrd+feuqS2t41iVIIlEIxGFQDYOnHpUEOkabbhxDp1pF5hBfZCo3EHIJwOcHmq63Awrm81kajcWtn9suGsxHtx9nCykjJMm7aQD0GwDoevQdTVW402xu5o5rmyt55Y/uPLErMvfgkcVapdACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/2Q==)
+
+###### for_each에서 호출하는 함수의 반환형
+`for_each`에 매개변수로 전달해 실행하는 함수의 반환형은 무시된다. 아래 코드는 컴파일 에러도 발생하지 않고 [[#vector의 요소를 출력하는 예제]]에서 제시한 코드의 실행결과와 동일한 실행결과를 보인다.
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+int print(int value)
+{
+    std::cout << value << ", ";
+
+    return 1;
+}
+
+int main()
+{
+    std::vector<int> numbers = {1, 2, 3, 4, 5};
+    std::for_each(numbers.begin(), numbers.end(), print);
+    return 0;
+}
+```
+
+###### for_each()의 전달 인자가 되는 함수의 매개 변수가 두 개 이상인 경우?
+[[#for_each()의 전달 인자가 되는 함수에 매개변수가 존재하지 않는 경우?]]와 마찬가지로 컴파일 에러가 발생한다. **`for_each()`에 전달 인자로 전달되는 함수의 전달 인자는 반드시 1개여야 한다.** 
+
+##### for_each()에 [[lambda(람다)]]적용
+###### vector의 요소를 출력하는 예제(lambda)
+[[#vector의 요소를 출력하는 예제]]에서 `void print(int value)`를 람다식으로 대체해보자.
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+int main()
+{
+	std:;vector<int> numbers = {1, 2, 3, 4, 5};
+
+	std::for_each(numbers.begin(), numbers.end(), [](int value)) {
+		std::cout<< value << ", ";	
+	};
+
+	return 0;
+}
+```
+
+람다를 사용하면 코드를 더 짧고 명확하게 작성 할 수 있다.
+
+##### for_each()를 왜 사용해야 하는가?
+###### `for_each()` 와 `for` 반복문 비교
+`for_each()`와 전통적인 `for` 반복문의 성능 차이는 거의 없다고 봐도 무방하다. `for_each()`가 더 효율적이고 간결하다고 말하는 이유는 코드의 `가독성`과 `표현력`에 대한 차이점 때문이다. 
+`for_each()`를 사용하는 이유 중 하나는 코드의 `간결성`과 `함수형 프로그래밍`스타일을 강조 할 수 있다는 점이 있다.
+```cpp
+std::for_each(numbers.begin(), numbers.end(), print)
+```
+이 코드는 컨테이너의 모든 요소를 `pinrt`함수의 매개 변수에 전달 인자로 전달한다는 것을 명확하게 보여준다. 또한 컨테이너와 알고리즘(여기서는 `print`함수)을 분리해서 코드의 의도를 더 명확하게 표현할 수 있다.
+
+반면에 `for`문을 사용하면
+```cpp
+for(int i = 0; i < 5; i++){
+	std:;cout << numbers[i] << ", ";
+}
+```
+이 방식도 `for_each()`를 사용한 경우와 같은 결과를 보이지만 `iterator`의 범위를 직접 제어하고 인덱스를 사용해야 하므로 코드가 조금 더 절차적이고 덜 추상화된 형태가 된다. 따라서 코드 길이가 길어지거나 복잡해질 경우 개발자의 실수를 유발할 가능성이 있다.
+
+###### 알고리즘과 데이터를 분리 
+`for`를 사용하게 되면 알고리즘과 데이터가 엉켜서 명령형 코딩 스타일을 따르게 된다. `for_each()`를 사용하게 되면 함수형 스타일로 처리를 할 수 있게 한다.
+
+아래 코드와 같이 `for`문을 사용하면 *각 요소에 대해 무엇을 할 것인가?(알고리즘)* 와 *컨테이너에서 데이터를 어떻게 가져올 것인가?(데이터 처리)* 를 혼합해서 작성해야 한다. 
+```cpp
+for(int i = 0; i < numbers.size(); ++i) { // 데이터를 어떻게 가져올 것인가 ?
+	numbers[i] *= 2; // 알고리즘
+}
+```
+
+하지만 `for_each()`를 사용하면 *데이터 처리*는 컨테이너에 위임하고, 알고리즘 *x2*만을 집중해서 처리할 수 있다. 
+```cpp
+std::for_each(numbers.begin(), numbers.end(), [](double& num)) {
+	num *= 2;
+}
+```
+이렇게 람다식을 적용하면 데이터와 알고리즘의 책임이 분리되어 코드의 유지보수성이 높아진다. 
+
+###### 동일한 코드 패턴의 재사용성
+반복 작업에 대해 동일한 패턴을 재사용 할 수 있다. 예를 들어 여러 `vector`나 `list`를 처리할 때, 코드를 반복해서 작성하지 않고 동일한 패턴으로 쉽게 적용 할 수 있다.
+```cpp
+void print(double i)
+{
+	std::cout << i << ", ";
+}
+
+std::vector<double> nums1 = {1.0, 2.0, 3.0};
+std::vector<double> nums2 = {11.0, 12.0, 13.0};
+
+std::for_each(nums1.begin(), nums1.end(), print);
+std::for_each(nums2.begin(), nums2.end(), print);
+```
+이와 같이 작성하면 코드 중복을 줄이고 같은 패턴의 작업을 효율적으로 처리할 수 있다. 필요에 따라 람다식이나 함수 객체로 바꿔 줄 수 있다.
+
+###### 병렬 알고리즘으로 확장 가능
+
+[[병렬 알고리즘]]
+
+###### 모든 iterator 사용 가능
+계속해서 예를 들고 있는 `vector`뿐만 아니라 [[list]], [[set]], [[map]] 등 다양한 컨테이너에서 사용 가능하다. 
+
+###### 직관적인 의미 전달
+코드의 의미를 직관적으로 전달할 수 있는 장점이 있다. `for`문은 순회를 직접 제어하는 명령형 프로그래밍 스타일로 코드가 복잡해질 수 있지만, `for_each`는 **각 요소에 대해 어떤 작업을 할지** 라는 개념을 쉽게 표현할 수 있다.
+```cpp
+std::for_each(numbers.begin(), numbers.end(), print);
+```
+이 코드는 **`vector`의 각 요소를 `print`함수로 출력한다.** 라는 적을 직관적으로 이해 할 수 있다.

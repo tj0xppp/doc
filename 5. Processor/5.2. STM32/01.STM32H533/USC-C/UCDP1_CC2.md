@@ -1,0 +1,3 @@
+- USB Type-C and Power Delivery, Channel Configuration 2
+- **USB Type-C 커넥터의 CC2 핀과 연결**되어 Type-C 및 Power Delivery 기능을 지원
+- USB Type-C 커넥터에는 두 개의 CC핀이 존재하는데 그중 CC2번 핀에 해당한다.

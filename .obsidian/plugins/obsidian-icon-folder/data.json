@@ -1,0 +1,55 @@
+{
+  "settings": {
+    "migrated": 6,
+    "iconPacksPath": ".obsidian/icons",
+    "fontSize": 16,
+    "emojiStyle": "native",
+    "iconColor": null,
+    "recentlyUsedIcons": [
+      "RiEnglishInput",
+      "SiQt",
+      "RiCpuLine",
+      "RiInputMethodFill",
+      "SiElectron"
+    ],
+    "recentlyUsedIconsSize": 5,
+    "rules": [],
+    "extraMargin": {
+      "top": 0,
+      "right": 4,
+      "bottom": 0,
+      "left": 0
+    },
+    "iconInTabsEnabled": true,
+    "iconInTitleEnabled": true,
+    "iconInTitlePosition": "above",
+    "iconInFrontmatterEnabled": true,
+    "iconInFrontmatterFieldName": "icon",
+    "iconColorInFrontmatterFieldName": "iconColor",
+    "iconsBackgroundCheckEnabled": false,
+    "iconsInNotesEnabled": true,
+    "iconsInLinksEnabled": true,
+    "iconIdentifier": ":",
+    "lucideIconPackType": "custom",
+    "debugMode": false,
+    "useInternalPlugins": false
+  },
+  "2.프로그래밍 언어": "🖥",
+  "1.개발환경": "FabDev",
+  "3. FreeRTOS": "LiComponent",
+  "4. Linux": {
+    "iconName": "FabLinux",
+    "iconColor": "#4435b6"
+  },
+  "6. 통신": "FabTwitter",
+  "10.일본어": "🗾",
+  "11.업무": "🧑‍💼",
+  "A1. 전력계측": {
+    "iconName": "SiElectron",
+    "iconColor": "#f7ed7e"
+  },
+  "12.옵시디언 사용 방법": "RiInputMethodFill",
+  "5. Processor": "RiCpuLine",
+  "13.QT": "SiQt",
+  "14. 영어": "RiEnglishInput"
+}
