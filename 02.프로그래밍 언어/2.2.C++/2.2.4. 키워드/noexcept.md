@@ -60,7 +60,7 @@ int main() {
 
 ### (1) **소멸자(Destructor)에 `noexcept` 적용**
 
-소멸자는 예외를 던지지 않는 것이 일반적이므로, C++ 표준 라이브러리에서도 소멸자는 기본적으로 `noexcept`로 선언됨.
+소멸자는 예외를 던지지 않는 것이 일반적이므로, C++11부터 소멸자는 따로 적지 않아도 자동으로 `noexcept`로 취급됨.
 
 ```cpp
 class Test {
@@ -74,7 +74,7 @@ public:
 **✅ 소멸자가 `noexcept`이면**
 
 - **최적화가 가능**해짐
-- **스마트 포인터(`std::unique_ptr`)와의 호환성이 좋아짐**
+- 스택을 되감는 도중(다른 예외를 처리하는 중)에 소멸자가 또 예외를 던져 `std::terminate()`가 호출되는 상황을 막을 수 있음
 
 만약 소멸자가 예외를 던질 가능성이 있으면 **명시적으로 `noexcept(false)`로 선언해야 함.**
 
@@ -132,7 +132,7 @@ void swap(T& a, T& b) noexcept(noexcept(a.swap(b))) {
 컴파일러는 `noexcept`를 기반으로 여러 가지 **최적화(optimization)**를 수행할 수 있음.
 
 - **예외 검사 코드 제거** → 실행 속도 향상
-- **RVO(Return Value Optimization) 개선** → 불필요한 복사 감소
+- 예외 처리용 테이블이 줄어 코드 크기 감소
 - **STL 컨테이너에서 더 빠른 이동(move) 가능**
 
 즉, 성능 최적화를 위해서는 **가능한 한 `noexcept`를 적극적으로 활용하는 것이 좋음.**
@@ -153,7 +153,9 @@ void newFunction() noexcept; // C++11 이후 스타일
 
 - `throw()`는 **예외를 던지면 `std::unexpected()`가 호출됨.**
 - `noexcept`는 **예외를 던지면 `std::terminate()`가 호출됨.**
-- C++ 표준에서 `throw()`는 더 이상 사용하지 않는 것을 권장함.
+- `throw()`는 C++11에서 사용 중단(deprecated)되었고, C++17에서는 `noexcept`와 같은 뜻으로 바뀌었으며, C++20에서 삭제됨.
+
+> MCU 펌웨어처럼 `-fno-exceptions` 옵션으로 예외를 끄고 빌드하면 `throw`를 쓸 수 없으므로 모든 함수가 사실상 예외를 던지지 않는다. 이 경우에도 이동 생성자에 `noexcept`를 붙여 두면 `std::vector` 같은 컨테이너가 복사 대신 이동을 선택한다.
 
 ---
 

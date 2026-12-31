@@ -2,8 +2,8 @@
 
 ### 주요 특징
 
-1. **컴파일 타임 평가**: `constexpr`로 선언된 함수나 변수는 컴파일 타임에 평가됩니다. 이를 통해 런타임 오버헤드를 줄일 수 있습니다.
-2. **제한 사항**: `constexpr` 함수는 단일 `return` 문을 가져야 하며, 함수 내부의 모든 문장은 컴파일 타임에 평가될 수 있어야 합니다.
+1. **컴파일 타임 평가**: `constexpr` 변수는 반드시 컴파일 타임에 값이 정해집니다. `constexpr` 함수는 컴파일 타임에 평가될 **수 있는** 함수로, 인자가 상수가 아니면 일반 함수처럼 런타임에 실행됩니다.
+2. **제한 사항**: C++11에서는 `constexpr` 함수가 `return` 문 하나로만 이루어져야 했습니다. C++14부터는 지역 변수, `if`, 반복문을 쓸 수 있습니다. 어느 경우든 컴파일 타임에 평가하려면 함수 안의 모든 연산이 컴파일 타임에 계산 가능해야 합니다.
 
 ### 예제
 
@@ -81,11 +81,13 @@ int main() {
 ```cpp
 #include <iostream>
 
-const int runtimeValue = 10;  // 런타임에 결정되는 상수
+int readSensor();   // 실행해 봐야 값을 알 수 있는 함수
+
+const int runtimeValue = readSensor();  // 런타임에 결정되는 상수 (const는 "변경 불가"만 보장)
 constexpr int compileTimeValue = 20;  // 컴파일 타임에 결정되는 상수
 
 int main() {
-    const int a = runtimeValue;  // 가능: runtimeValue는 const로 선언됨
+    const int a = runtimeValue;  // 가능: const는 런타임 값으로도 초기화할 수 있음
     // constexpr int b = runtimeValue;  // 오류: runtimeValue는 컴파일 타임 상수가 아님
     constexpr int c = compileTimeValue;  // 가능: compileTimeValue는 constexpr로 선언됨
 
@@ -118,6 +120,7 @@ int main() {
 ### 요약
 
 - `constexpr`는 컴파일 타임에 상수 값을 계산할 수 있도록 하는 키워드입니다.
-- `constexpr` 함수는 단일 `return` 문을 가져야 하며, 모든 문장은 컴파일 타임에 평가될 수 있어야 합니다.
+- `constexpr` 함수는 C++11에서는 `return` 문 하나만 가질 수 있었고, C++14부터 제한이 풀렸습니다.
+- `const int x = 10;`처럼 상수로 초기화한 `const` 정수는 컴파일 타임 상수로도 쓸 수 있습니다. `const`가 런타임 상수가 되는 것은 런타임 값으로 초기화했을 때입니다.
 - `constexpr`는 변수, 함수, 멤버 함수에 적용될 수 있습니다.
 - `constexpr`를 사용하면 코드의 성능을 최적화하고 프로그램의 안전성을 높일 수 있습니다.

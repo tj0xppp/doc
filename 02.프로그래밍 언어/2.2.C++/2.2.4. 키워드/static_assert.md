@@ -9,7 +9,13 @@ static_assert(condition, message);
 ```
 
 - `condition`: 컴파일 시간에 평가되는 조건식입니다. 이 조건식은 반드시 상수 표현식이어야 합니다.
-- `message`: 조건이 만족되지 않을 때 출력할 컴파일 오류 메시지입니다. 이는 문자열 리터럴이어야 합니다.
+- `message`: 조건이 만족되지 않을 때 출력할 컴파일 오류 메시지입니다. 이는 문자열 리터럴이어야 합니다. C++17부터는 메시지를 생략하고 `static_assert(condition);`으로 쓸 수 있습니다.
+
+C에서는 C11부터 `_Static_assert(condition, message)`로 같은 기능을 쓸 수 있고, `<assert.h>`를 포함하면 `static_assert`라는 이름으로도 쓸 수 있습니다. 구조체 크기나 레지스터 맵 오프셋을 컴파일 시간에 확인하는 데 유용합니다.
+
+```c
+_Static_assert(sizeof(uint32_t) == 4, "uint32_t must be 4 bytes");
+```
 
 ### 예제
 

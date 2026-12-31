@@ -1,4 +1,4 @@
-이 설명은 Thread Local Storage (TLS)가 FreeRTOS와 같은 RTOS 환경에서 어떤 역할을 하는지에 대해 설명하고 있습니다. TLS는 주로 멀티스레드 환경에서 재진입 불가능한(non-reentrant) 함수의 데이터 충돌을 방지하는 데 사용됩니다.
+Thread Local Storage(TLS)가 FreeRTOS와 같은 RTOS 환경에서 하는 역할을 정리한다. TLS는 주로 멀티스레드 환경에서 재진입 불가능한(non-reentrant) 함수의 데이터 충돌을 방지하는 데 사용됩니다.
 
 ### 1. Thread Local Storage (TLS)의 개념
    - **Thread Local Storage**는 각 Task마다 개별적인 메모리 공간을 할당하여 **특정 데이터를 저장**할 수 있게 해줍니다. 이 데이터는 각 Task의 **Task Control Block(TCB)**에 저장되므로, 각 Task는 다른 Task와 독립적으로 데이터를 관리할 수 있습니다.
@@ -18,3 +18,6 @@
 ### 5. TLS와 크리티컬 섹션 사용의 차이
    - **크리티컬 섹션**을 사용하면 각 Task가 글로벌 변수를 수정할 때 다른 Task의 접근을 막을 수 있지만, 과도하게 사용할 경우 RTOS의 성능 저하를 초래할 수 있습니다.
    - **TLS**를 사용하면 크리티컬 섹션 없이도 Task 간의 독립성을 유지할 수 있습니다.
+### 6. FreeRTOS에서 TLS를 쓰는 방법
+   - **Task별 포인터 배열**: `configNUM_THREAD_LOCAL_STORAGE_POINTERS`를 1 이상으로 설정하면 각 Task의 TCB에 그 개수만큼 `void*` 슬롯이 생긴다. `vTaskSetThreadLocalStoragePointer()`로 저장하고 `pvTaskGetThreadLocalStoragePointer()`로 읽는다.
+   - **C 라이브러리의 Task별 데이터**: newlib의 `errno` 같은 라이브러리 내부 상태는 [[configUSE_NEWLIB_REENTRANT]] 옵션으로 Task마다 분리한다.

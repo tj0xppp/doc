@@ -31,13 +31,13 @@ FreeRTOS에서의 **정적 메모리 할당**(Static Memory Allocation)은 Task,
 	if configUSE_TIMERS is 1
 
 
-##### Static internal Kenel memory
+##### Static internal Kernel memory
 `configSUPPORT_STATIC_ALLOCATION` 옵션이 활성화되면 FreeRTOS의 Idle 작업과 Timer는 사용자 함수에서 제공하는 정적 메모리를 사용합니다. 이 경우, 사용자는 정적 메모리 영역을 생성하고 이를 각 작업 및 타이머에 할당해 주어야 한다.
 
 - **`vApplicationGetIdleTaskMemory`**: 이 함수는 Idle 작업을 위해 사용할 정적 메모리 블록을 반환하는 사용자 정의 함수입니다. 사용자는 Idle 작업의 TCB(Task Control Block)와 스택을 저장할 정적 메모리 공간을 정의해야 한다.
     
-- **`vApplicationGetTimer`**: 이 함수는 타이머 객체를 생성하기 위해 사용할 정적 메모리 블록을 반환하는 사용자 정의 함수입니다. 사용자는 타이머의 메모리 블록을 정적으로 할당하여 FreeRTOS의 타이머 기능을 사용할 수 있도록 해야 한다.
+- **`vApplicationGetTimerTaskMemory`**: 이 함수는 타이머 객체를 생성하기 위해 사용할 정적 메모리 블록을 반환하는 사용자 정의 함수입니다. 사용자는 타이머의 메모리 블록을 정적으로 할당하여 FreeRTOS의 타이머 기능을 사용할 수 있도록 해야 한다.
 
 정적 메모리 할당을 통해 메모리의 예측 가능성을 높이고 런타임 중 동적 메모리 할당으로 인한 오류를 피할 수 있다.
-###### vApplicationGetTimerMemory
+###### vApplicationGetTimerTaskMemory
 ###### vApplicationGetIdleTaskMemory

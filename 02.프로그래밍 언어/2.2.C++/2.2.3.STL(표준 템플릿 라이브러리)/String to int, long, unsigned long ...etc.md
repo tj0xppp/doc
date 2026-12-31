@@ -12,15 +12,13 @@ C++ 표준 라이브러리에는 이와 유사한 문자열 변환 함수들이 
 - `stod`: 문자열을 `double`로 변환합니다.
 - `stold`: 문자열을 `long double`로 변환합니다.
 
-각 함수는 특정 문자열을 해당하는 숫자 타입으로 변환하며, 변환 실패 시 예외를 던질 수 있습니다.
+각 함수는 특정 문자열을 해당하는 숫자 타입으로 변환하며, 변환 실패 시 예외를 던집니다. 숫자로 시작하지 않으면 `std::invalid_argument`, 타입의 범위를 넘으면 `std::out_of_range`입니다. 예외를 끄고 빌드하는 MCU 펌웨어에서는 `strtol` 계열이나 `std::from_chars`(C++17)를 쓰는 편이 안전합니다.
 
 ### `stoi` 함수의 시그니처
 
-cpp
-
-코드 복사
-
-`int stoi(const std::string& str, size_t* pos = nullptr, int base = 10);`
+```cpp
+int stoi(const std::string& str, size_t* pos = nullptr, int base = 10);
+```
 
 ### 매개변수
 

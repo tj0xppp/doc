@@ -83,9 +83,9 @@ int main() {
 - **Friend 클래스**는 한 클래스가 다른 클래스의 모든 비공개 및 보호 멤버에 접근할 수 있도록 합니다.
 - `friend` 키워드를 사용하면 캡슐화가 약화될 수 있으므로 신중하게 사용해야 합니다.
 
-네, `friend` 키워드를 사용하면 다른 클래스나 함수가 해당 클래스의 `private` 멤버 함수에 접근할 수 있습니다. `friend`로 선언된 함수나 클래스는 해당 클래스의 모든 멤버(즉, `private` 및 `protected` 멤버 포함)에 접근할 수 있는 특별한 권한을 갖습니다.
+## private 멤버 함수에 접근하기
 
-아래는 `friend` 키워드를 사용하여 `private` 멤버 함수에 접근하는 예제입니다.
+`friend`로 선언된 함수나 클래스는 `private` 멤버 변수뿐 아니라 `private` 멤버 함수에도 접근할 수 있다.
 
 ### 예제: Friend 함수가 private 멤버 함수에 접근
 
@@ -105,6 +105,8 @@ private:
 public:
     BankAccount(double initialBalance) : balance(initialBalance) {}
 
+    double getBalance() const { return balance; }  // 외부에서 잔액을 읽기 위한 public 함수
+
     // Friend 함수 선언
     friend void addAnnualInterest(BankAccount &account);
 };
@@ -118,7 +120,7 @@ void addAnnualInterest(BankAccount &account) {
 int main() {
     BankAccount account(1000.0);  // 초기 잔액 $1000
     addAnnualInterest(account);   // Friend 함수를 통해 이자 추가
-    std::cout << "Balance after interest: $" << account.balance << std::endl;  // private 멤버에 직접 접근
+    std::cout << "Balance after interest: $" << account.getBalance() << std::endl;  // main은 friend가 아니므로 account.balance에 직접 접근하면 컴파일 오류
     return 0;
 }
 ```

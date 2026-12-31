@@ -26,18 +26,18 @@ thread_local int thread_unique_var;
 #include <iostream>
 #include <thread>
 
-thread_local int thread_id = 0; // 각 스레드별로 독립적인 변수 생성
+thread_local int counter = 0; // 각 스레드별로 독립적인 변수 생성
 
-void thread_function() {
-    // 스레드마다 thread_id 변수에 고유한 값을 설정
-    thread_id = std::this_thread::get_id();
-    
-    std::cout << "Thread ID: " << thread_id << ", thread_local variable: " << thread_id << std::endl;
+void thread_function(int loops) {
+    for (int i = 0; i < loops; ++i) {
+        ++counter;   // 자기 스레드의 counter만 증가한다
+    }
+    std::cout << "Thread " << std::this_thread::get_id() << " counter: " << counter << std::endl;
 }
 
 int main() {
-    std::thread t1(thread_function);
-    std::thread t2(thread_function);
+    std::thread t1(thread_function, 3);   // counter: 3 출력
+    std::thread t2(thread_function, 5);   // counter: 5 출력
 
     t1.join();
     t2.join();
@@ -46,7 +46,9 @@ int main() {
 }
 ```
 
-위 예시에서 `thread_function` 함수는 각 스레드에서 실행될 때 `thread_id` 변수에 스레드의 ID를 저장합니다. `thread_id` 변수는 `thread_local`로 선언되었기 때문에 각 스레드에서 독립적인 값을 유지합니다.
+위 예시에서 `counter`는 `thread_local`로 선언되었기 때문에 두 스레드가 같은 이름의 변수를 증가시켜도 서로 영향을 주지 않고, 각각 3과 5를 출력합니다. `thread_local`이 없으면 두 스레드가 하나의 변수를 동시에 수정하는 경쟁 조건이 됩니다.
+
+> FreeRTOS 같은 RTOS에서는 `thread_local` 변수가 Task마다 자동으로 분리되지 않을 수 있다. 툴체인과 포트가 Task별 TLS를 지원하도록 설정되어 있어야 하므로 사용 전에 확인이 필요하다. [[Thread Local Storage(TLS)]] 참고.
 
 ### 사용 사례
 
