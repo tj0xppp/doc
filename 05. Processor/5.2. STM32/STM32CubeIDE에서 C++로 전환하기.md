@@ -18,5 +18,5 @@ include path는 GNU C, GNU C++ 모두 추가
 
 
 
-[[../../2.프로그래밍 언어/extern C|extern C]] 참조
+[[../../02.프로그래밍 언어/extern C|extern C]] 참조
 

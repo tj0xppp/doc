@@ -90,7 +90,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "5. Processor/5.2. STM32/FPU의 CPU점유율 비교.md",
+                "file": "05. Processor/5.2. STM32/FPU의 CPU점유율 비교.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -109,7 +109,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "5. Processor/5.2. STM32/FPU의 CPU점유율 비교.md",
+                "file": "05. Processor/5.2. STM32/FPU의 CPU점유율 비교.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -138,7 +138,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "5. Processor/5.2. STM32/FPU의 CPU점유율 비교.md",
+                "file": "05. Processor/5.2. STM32/FPU의 CPU점유율 비교.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -170,28 +170,28 @@
   },
   "active": "b20228509400b8d0",
   "lastOpenFiles": [
-    "5. Processor/5.2. STM32/00.STM32MP157F-DK2/guide(with claude)/1. install the SDK.md",
-    "5. Processor/5.2. STM32/00.STM32MP157F-DK2/guide(with claude)/2. Create a simple hello-world application.md",
-    "5. Processor/5.2. STM32/00.STM32MP157F-DK2/guide(with claude)/3. Modify, rebuild and reload the Linux kernel.md",
-    "5. Processor/5.2. STM32/00.STM32MP157F-DK2/STM32MP157F-DK manual.pdf",
-    "5. Processor/5.2. STM32/00.STM32MP157F-DK2/guide(with claude)",
-    "5. Processor/5.2. STM32/00.STM32MP157F-DK2/SOURCE 다운로드 선택 이미지.png",
-    "5. Processor/5.2. STM32/00.STM32MP157F-DK2/배포판 만들기.md",
-    "5. Processor/5.2. STM32/00.STM32MP157F-DK2/05. OpenEmbedded 빌드 환경 초기화 및 build.md",
-    "5. Processor/5.2. STM32/00.STM32MP157F-DK2/04.OpenSTLinux Distribution 설치.md",
-    "5. Processor/5.2. STM32/00.STM32MP157F-DK2/03. 커널 수정,  rebuild, reload.md",
-    "5. Processor/5.2. STM32/00.STM32MP157F-DK2/02. Hello word application 만들고 보드에서 동작 시키기.md",
-    "5. Processor/5.2. STM32/00.STM32MP157F-DK2/01. Cortex-A7 SDK 설치 및 개발하기.md",
-    "5. Processor/5.2. STM32/00.STM32MP157F-DK2/00.CubeProgrammer 설치하고 배포 펌웨어 설치하기/VMware에서 STlink인식안되는 경우.md",
-    "5. Processor/5.2. STM32/00.STM32MP157F-DK2/00.CubeProgrammer 설치하고 배포 펌웨어 설치하기/3. USB-C를 통해 보드에 접속하기.md",
-    "5. Processor/5.2. STM32/00.STM32MP157F-DK2/00.CubeProgrammer 설치하고 배포 펌웨어 설치하기/2. Linux에서 펌웨어 파일 write.md",
-    "5. Processor/5.2. STM32/00.STM32MP157F-DK2/00.CubeProgrammer 설치하고 배포 펌웨어 설치하기/1. Linux에서 STM32CubeProgrammer 설치하기.md",
-    "5. Processor/5.2. STM32/00.STM32MP215F-DK2/sdk_install_guide.md",
-    "5. Processor/5.2. STM32/00.STM32MP215F-DK2/kerner_rebuild_guide.md",
-    "5. Processor/5.2. STM32/00.STM32MP215F-DK2/helloworld_guide.md.md",
-    "5. Processor/5.2. STM32/00.STM32MP215F-DK2/무제",
-    "5. Processor/5.2. STM32/무제.md",
-    "5. Processor/5.2. STM32/00.STM32MP215F-DK2",
+    "05. Processor/5.2. STM32/00.STM32MP157F-DK2/guide(with claude)/1. install the SDK.md",
+    "05. Processor/5.2. STM32/00.STM32MP157F-DK2/guide(with claude)/2. Create a simple hello-world application.md",
+    "05. Processor/5.2. STM32/00.STM32MP157F-DK2/guide(with claude)/3. Modify, rebuild and reload the Linux kernel.md",
+    "05. Processor/5.2. STM32/00.STM32MP157F-DK2/STM32MP157F-DK manual.pdf",
+    "05. Processor/5.2. STM32/00.STM32MP157F-DK2/guide(with claude)",
+    "05. Processor/5.2. STM32/00.STM32MP157F-DK2/SOURCE 다운로드 선택 이미지.png",
+    "05. Processor/5.2. STM32/00.STM32MP157F-DK2/배포판 만들기.md",
+    "05. Processor/5.2. STM32/00.STM32MP157F-DK2/05. OpenEmbedded 빌드 환경 초기화 및 build.md",
+    "05. Processor/5.2. STM32/00.STM32MP157F-DK2/04.OpenSTLinux Distribution 설치.md",
+    "05. Processor/5.2. STM32/00.STM32MP157F-DK2/03. 커널 수정,  rebuild, reload.md",
+    "05. Processor/5.2. STM32/00.STM32MP157F-DK2/02. Hello word application 만들고 보드에서 동작 시키기.md",
+    "05. Processor/5.2. STM32/00.STM32MP157F-DK2/01. Cortex-A7 SDK 설치 및 개발하기.md",
+    "05. Processor/5.2. STM32/00.STM32MP157F-DK2/00.CubeProgrammer 설치하고 배포 펌웨어 설치하기/VMware에서 STlink인식안되는 경우.md",
+    "05. Processor/5.2. STM32/00.STM32MP157F-DK2/00.CubeProgrammer 설치하고 배포 펌웨어 설치하기/3. USB-C를 통해 보드에 접속하기.md",
+    "05. Processor/5.2. STM32/00.STM32MP157F-DK2/00.CubeProgrammer 설치하고 배포 펌웨어 설치하기/2. Linux에서 펌웨어 파일 write.md",
+    "05. Processor/5.2. STM32/00.STM32MP157F-DK2/00.CubeProgrammer 설치하고 배포 펌웨어 설치하기/1. Linux에서 STM32CubeProgrammer 설치하기.md",
+    "05. Processor/5.2. STM32/00.STM32MP215F-DK2/sdk_install_guide.md",
+    "05. Processor/5.2. STM32/00.STM32MP215F-DK2/kerner_rebuild_guide.md",
+    "05. Processor/5.2. STM32/00.STM32MP215F-DK2/helloworld_guide.md.md",
+    "05. Processor/5.2. STM32/00.STM32MP215F-DK2/무제",
+    "05. Processor/5.2. STM32/무제.md",
+    "05. Processor/5.2. STM32/00.STM32MP215F-DK2",
     "11.업무/2026.03.02 code review(MPU, Option byte, Flash).md",
     "{C329432B-A24F-47EA-AC49-6AE0672AF27C}.png",
     "{E992500F-77DB-419E-A024-B494450B7E20}.png",
@@ -207,7 +207,7 @@
     "{6BB00FA1-E16D-4F03-9127-4E36D63A3E18}.png",
     "{8810D1A8-7525-4EEC-A03B-93C2E0AA9E2C}.png",
     "Pasted image 20260224102309.png",
-    "5. Processor/5.2. STM32/FPU의 CPU점유율 비교.md",
+    "05. Processor/5.2. STM32/FPU의 CPU점유율 비교.md",
     "{E7D47580-BE92-460B-AB0F-56B4DD5A91B0}.png"
   ]
 }

@@ -24,7 +24,7 @@ FreeRTOSConfig.h에서 옵션 활성화
 ```
 
 
-DWT([[../../5. Processor/5.1 Cortex/Cortex-M DWT|Cortex-M DWT]]) 타이머 초기화
+DWT([[../../05. Processor/5.1 Cortex/Cortex-M DWT|Cortex-M DWT]]) 타이머 초기화
 ```C
 #define portCONFIGURE_TIMER_FOR_RUN_TIME_STATS()  CoreDebug->DEMCR |= CoreDebug_DEMCR_TRCENA_Msk; \
                                                 DWT->CYCCNT = 0; \
